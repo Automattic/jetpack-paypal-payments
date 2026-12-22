@@ -1,48 +1,32 @@
 {
 	"name": "automattic/jetpack-paypal-payments",
 	"description": "Add PayPal, credit, and debit card payment buttons with minimal setup. Good for collecting donations or payments for products and services.",
-	"type": "jetpack-library",
 	"license": "GPL-2.0-or-later",
+	"type": "jetpack-library",
 	"require": {
 		"php": ">=7.4",
-		"automattic/jetpack-assets": "^5.0.27",
-		"automattic/jetpack-plans": "^0.17.0",
-		"automattic/jetpack-connection": "^9.24.0",
-		"automattic/jetpack-constants": "^4.0.1",
-		"automattic/jetpack-feature-flags": "^0.2.1",
-		"automattic/jetpack-blocks": "^4.0.2",
-		"automattic/jetpack-status": "^7.1.4"
+		"automattic/jetpack-assets": "^5.0.28-alpha",
+		"automattic/jetpack-blocks": "^4.0.3-alpha",
+		"automattic/jetpack-connection": "^9.24.1-alpha",
+		"automattic/jetpack-constants": "^4.0.2-alpha",
+		"automattic/jetpack-feature-flags": "^0.2.2-alpha",
+		"automattic/jetpack-plans": "^0.17.1-alpha",
+		"automattic/jetpack-status": "^7.1.5-alpha"
 	},
 	"require-dev": {
-		"yoast/phpunit-polyfills": "^4.0.0",
-		"automattic/phpunit-select-config": "^1.0.12"
+		"automattic/phpunit-select-config": "^1.0.13-alpha",
+		"yoast/phpunit-polyfills": "^4.0.0"
 	},
+	"suggest": {
+		"automattic/jetpack-autoloader": "Allow for better interoperability with other plugins that use this package."
+	},
+	"minimum-stability": "dev",
+	"prefer-stable": true,
 	"autoload": {
 		"classmap": [
 			"src/"
 		]
 	},
-	"scripts": {
-		"build-production": [
-			"pnpm run build-production"
-		],
-		"build-development": [
-			"pnpm run build"
-		],
-		"phpunit": [
-			"phpunit-select-config phpunit.#.xml.dist --colors=always"
-		],
-		"test-js": "pnpm run test:js",
-		"test-js-coverage": "pnpm run test:js --coverage",
-		"test-php": "@composer phpunit",
-		"test-php-coverage": "php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\"",
-		"watch": [
-			"Composer\\Config::disableProcessTimeout",
-			"pnpm run watch"
-		]
-	},
-	"minimum-stability": "dev",
-	"prefer-stable": true,
 	"extra": {
 		"branch-alias": {
 			"dev-trunk": "0.15.x-dev"
@@ -56,7 +40,23 @@
 			"::PACKAGE_VERSION": "src/class-paypal-payments.php"
 		}
 	},
-	"suggest": {
-		"automattic/jetpack-autoloader": "Allow for better interoperability with other plugins that use this package."
+	"scripts": {
+		"build-development": [
+			"pnpm run build"
+		],
+		"build-production": [
+			"pnpm run build-production"
+		],
+		"phpunit": [
+			"phpunit-select-config phpunit.#.xml.dist --colors=always"
+		],
+		"test-js": "pnpm run test:js",
+		"test-js-coverage": "pnpm run test:js --coverage",
+		"test-php": "@composer phpunit",
+		"test-php-coverage": "php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\"",
+		"watch": [
+			"Composer\\Config::disableProcessTimeout",
+			"pnpm run watch"
+		]
 	}
 }
